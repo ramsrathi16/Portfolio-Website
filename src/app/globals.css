@@ -407,3 +407,7 @@ body {
     animation: none !important;
   }
 }
+
+#nl-badge-frame {
+  display: none !important;
+}
