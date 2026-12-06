@@ -216,6 +216,9 @@ body {
    ============================================================================ */
 
 .social-pill {
+  --pill-active-color: #ffffff;
+  --pill-highlight: rgba(255, 255, 255, 0.3);
+  --pill-glow: rgba(255, 255, 255, 0.2);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -259,6 +262,11 @@ body {
 }
 
 /* Instagram */
+.social-pill--instagram {
+  --pill-highlight: rgba(255, 255, 255, 0.3);
+  --pill-glow: rgba(225, 48, 108, 0.48);
+}
+
 .social-pill--instagram::before {
   background: linear-gradient(
     135deg,
@@ -270,12 +278,23 @@ body {
   );
 }
 
-/* LinkedIn */
-.social-pill--linkedin::before {
-  background: linear-gradient(180deg, #1676d6 0%, #0a66c2 55%, #084e96 100%);
+/* WhatsApp */
+.social-pill--whatsapp {
+  --pill-active-color: #0b0b0d;
+  --pill-highlight: rgba(255, 255, 255, 0.35);
+  --pill-glow: rgba(37, 211, 102, 0.48);
+}
+
+.social-pill--whatsapp::before {
+  background: linear-gradient(180deg, #32e074 0%, #25d366 60%, #1db954 100%);
 }
 
 /* Gmail / Email Me (dominant Gmail Red #EA4335 with Google 4-color gradient trim) */
+.social-pill--gmail {
+  --pill-highlight: rgba(255, 255, 255, 0.28);
+  --pill-glow: rgba(234, 67, 53, 0.45);
+}
+
 .social-pill--gmail::before {
   background:
     linear-gradient(135deg, rgba(234, 67, 53, 0.96) 0%, rgba(210, 48, 36, 0.98) 65%, rgba(251, 188, 5, 0.86) 100%);
@@ -298,6 +317,12 @@ body {
 }
 
 /* Book a call (Section Accent) */
+.social-pill--accent {
+  --pill-active-color: var(--accent-ink);
+  --pill-highlight: rgba(255, 255, 255, 0.35);
+  --pill-glow: var(--accent-glow);
+}
+
 .social-pill--accent::before {
   background: linear-gradient(180deg, var(--accent-cta-top) 0%, var(--accent-cta-bottom) 100%);
 }
@@ -306,34 +331,28 @@ body {
   .social-pill:hover {
     transform: translateY(-3px);
     border-color: transparent;
-    color: #ffffff;
-  }
-  .social-pill:hover::before {
-    opacity: 1;
-  }
-  .social-pill--instagram:hover {
+    color: var(--pill-active-color);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 12px 28px -6px rgba(225, 48, 108, 0.48);
+      inset 0 1px 0 var(--pill-highlight),
+      0 12px 28px -6px var(--pill-glow);
   }
-  .social-pill--linkedin:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 12px 28px -6px rgba(10, 102, 194, 0.52);
-  }
-  .social-pill--gmail:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 12px 28px -6px rgba(234, 67, 53, 0.45);
-  }
+  .social-pill:hover::before,
   .social-pill--gmail:hover::after {
     opacity: 1;
   }
-  .social-pill--accent:hover {
-    color: var(--accent-ink);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .social-pill {
+    border-color: transparent;
+    color: var(--pill-active-color);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 12px 28px -6px var(--accent-glow);
+      inset 0 1px 0 var(--pill-highlight),
+      0 10px 24px -6px var(--pill-glow);
+  }
+  .social-pill::before,
+  .social-pill--gmail::after {
+    opacity: 1;
   }
 }
 
@@ -391,6 +410,30 @@ body {
   animation: available-dot-pulse 2.2s ease-in-out infinite;
 }
 
+@keyframes cursor-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5px, -3px, 0);
+  }
+}
+
+.animate-cursor-float {
+  animation: cursor-float 2.4s ease-in-out infinite;
+}
+
+.desktop-hover-only {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .desktop-hover-only {
+    display: flex;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -403,7 +446,8 @@ body {
     transition-duration: 1ms !important;
   }
   .animate-marquee-rtl,
-  .available-dot-pulse {
+  .available-dot-pulse,
+  .animate-cursor-float {
     animation: none !important;
   }
 }

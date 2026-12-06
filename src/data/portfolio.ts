@@ -1,13 +1,6 @@
 export type RoleMode = "editor" | "smm";
 
-export type VideoCategory =
-  | "All"
-  | "Short-form"
-  | "Talking-head"
-  | "Motion graphics"
-  | "Cinematic"
-  | "Long-form YouTube"
-  | "Commercial";
+export type VideoCategory = "All" | "Short-form" | "Long-form";
 
 export interface VideoProject {
   id: string;
@@ -75,7 +68,7 @@ export interface ContactInfo {
   emailIsPlaceholder?: boolean;
   instagramUrl: string;
   instagramHandle: string;
-  linkedinUrl: string;
+  whatsappUrl: string;
   bookingUrl: string;
   linksArePlaceholders?: boolean;
 }
@@ -102,11 +95,7 @@ export const HERO_CONTENT = {
 export const VIDEO_CATEGORIES: VideoCategory[] = [
   "All",
   "Short-form",
-  "Talking-head",
-  "Motion graphics",
-  "Cinematic",
-  "Long-form YouTube",
-  "Commercial",
+  "Long-form",
 ];
 
 /**
@@ -128,7 +117,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   {
     id: "talking-head-01",
     title: "Creator Authority Reel",
-    category: "Talking-head",
+    category: "Short-form",
     aspectRatio: "9:16",
     duration: "0:54",
     isPlaceholder: true,
@@ -136,7 +125,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   {
     id: "motion-gfx-01",
     title: "Kinetic Typography Sequence",
-    category: "Motion graphics",
+    category: "Short-form",
     aspectRatio: "9:16",
     duration: "0:29",
     isPlaceholder: true,
@@ -152,7 +141,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   {
     id: "long-form-yt-01",
     title: "Deep-Dive YouTube Narrative",
-    category: "Long-form YouTube",
+    category: "Long-form",
     aspectRatio: "16:9",
     duration: "14:20",
     isPlaceholder: true,
@@ -160,7 +149,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   {
     id: "cinematic-01",
     title: "Visual Rhythm & Sound Design",
-    category: "Cinematic",
+    category: "Long-form",
     aspectRatio: "16:9",
     duration: "02:15",
     isPlaceholder: true,
@@ -168,7 +157,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   {
     id: "commercial-01",
     title: "Brand Launch Edit",
-    category: "Commercial",
+    category: "Long-form",
     aspectRatio: "16:9",
     duration: "01:05",
     isPlaceholder: true,
@@ -176,7 +165,7 @@ export const VIDEO_PROJECTS: VideoProject[] = [
   {
     id: "talking-head-02",
     title: "Podcast Micro-Story",
-    category: "Talking-head",
+    category: "Long-form",
     aspectRatio: "16:9",
     duration: "08:40",
     isPlaceholder: true,
@@ -348,45 +337,42 @@ export const ABOUT_CONTENT = {
     "1 Year Social Media Management",
     "Retention & Growth Strategy",
   ],
-  portraitUrl: undefined as string | undefined, // Replace with "/assets/portrait/tejas.jpg"
+  portraitUrl: "/assets/portrait/tejas.jpg",
 };
 
-/**
- * TESTIMONIALS (3–5 slots for the right-to-left marquee)
- * Replace each placeholder slot below with real client name, designation/brand, and quote.
- */
-export const TESTIMONIALS: (Testimonial & { isPlaceholder?: boolean })[] = [
+export const TESTIMONIALS: Testimonial[] = [
   {
-    id: "testimonial-01",
-    name: "Client Name 01",
-    roleOrBrand: "Role / Brand (Placeholder)",
+    id: "kritik-malhotra",
+    name: "Kritik Malhotra",
+    roleOrBrand: "Agency Owner",
     quote:
-      "Replace this slot with real client feedback on editing pacing, retention, or social growth.",
-    isPlaceholder: true,
+      "Most of the videos Tejas edited for me were approved in the first go without any major changes. I liked his work enough to even offer him a full-time role.",
   },
   {
-    id: "testimonial-02",
-    name: "Client Name 02",
-    roleOrBrand: "Role / Brand (Placeholder)",
-    quote:
-      "Replace this slot with verified feedback from a creator, founder, or brand collaboration.",
-    isPlaceholder: true,
+    id: "adityaxsoon",
+    name: "Adityaxsoon",
+    roleOrBrand: "Content Creator · 200K+ Followers",
+    quote: "Too good!",
   },
   {
-    id: "testimonial-03",
-    name: "Client Name 03",
-    roleOrBrand: "Role / Brand (Placeholder)",
+    id: "naved-khan",
+    name: "Naved Khan",
+    roleOrBrand: "Celebrity & YouTube Creator · 5K+ Subscribers",
     quote:
-      "Replace this slot with a concise quote highlighting turnaround, storytelling, or results.",
-    isPlaceholder: true,
+      "Bohot achi lagi, Tejas! I'm always impressed by your work. Hats off to your dedication, brother.",
   },
   {
-    id: "testimonial-04",
-    name: "Client Name 04",
-    roleOrBrand: "Role / Brand (Placeholder)",
+    id: "huzaiffa",
+    name: "Huzaiffa",
+    roleOrBrand: "International Marketing Agency Owner",
+    quote: "You're doing great, man. Your design sense is crazy. Really liking the work!",
+  },
+  {
+    id: "sagar",
+    name: "Sagar",
+    roleOrBrand: "Founder, @ig.kaiio",
     quote:
-      "Replace this slot with real client feedback in src/data/portfolio.ts before publishing.",
-    isPlaceholder: true,
+      "Crazy work, bro! Your experience helped me a lot with my page. The growth has been insane, and we even managed to land some really cool brand deals.",
   },
 ];
 
@@ -395,11 +381,13 @@ export const TESTIMONIALS: (Testimonial & { isPlaceholder?: boolean })[] = [
  * Replace placeholders below with your actual email, social URLs, and booking calendar link.
  */
 export const CONTACT_INFO: ContactInfo = {
-  email: "hello@tejasrathi.example",
-  emailIsPlaceholder: true,
-  instagramUrl: "https://instagram.com",
-  instagramHandle: "@tejasrathi (placeholder)",
-  linkedinUrl: "https://linkedin.com",
-  bookingUrl: "#contact",
-  linksArePlaceholders: true,
+  email: "work.tejasrathi@gmail.com",
+  emailIsPlaceholder: false,
+  instagramUrl: "https://www.instagram.com/bytejasrathi",
+  instagramHandle: "@bytejasrathi",
+  whatsappUrl:
+    "https://wa.me/919422185307?text=Hey%20Tejas%21%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20project%20with%20you.",
+  bookingUrl:
+    "https://superprofile.bio/bookings/nobitaafx?sessionId=6b15a2632942fc0008701d11",
+  linksArePlaceholders: false,
 };

@@ -40,4 +40,4 @@ Extracted transparent assets from your original brand files are located in `publ
 ### 4. Portrait, Testimonials & Contact Info
 - **Portrait:** Add your portrait to `public/assets/portrait/` and set `ABOUT_CONTENT.portraitUrl` in `src/data/portfolio.ts`.
 - **Testimonials:** Add entries to `TESTIMONIALS` in `src/data/portfolio.ts`. The section stays hidden while `TESTIMONIALS` is empty.
-- **Contact & Social Links:** Update `CONTACT_INFO` in `src/data/portfolio.ts` (`email`, `instagramUrl`, `linkedinUrl`, `bookingUrl`, and set `emailIsPlaceholder: false`).
+- **Contact & Social Links:** Update `CONTACT_INFO` in `src/data/portfolio.ts` (`email`, `instagramUrl`, `whatsappUrl`, `bookingUrl`).

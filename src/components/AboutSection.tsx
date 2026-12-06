@@ -1,13 +1,48 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionTemplate,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { User } from "lucide-react";
 import { ABOUT_CONTENT } from "@/data/portfolio";
 
+function CursorPointerIcon({ className = "h-3 w-3" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M5 3.5L18.5 11.2L12.3 13.1L9.6 19L5 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function AboutSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [supportsHover, setSupportsHover] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const updateHoverSupport = () => setSupportsHover(mediaQuery.matches);
+    updateHoverSupport();
+
+    mediaQuery.addEventListener("change", updateHoverSupport);
+    return () => mediaQuery.removeEventListener("change", updateHoverSupport);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -15,6 +50,25 @@ export function AboutSection() {
   });
 
   const portraitY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+
+  const { scrollYProgress: portraitScrollProgress } = useScroll({
+    target: portraitRef,
+    offset: ["start end", "end start"],
+  });
+
+  const mobileGrayscale = useTransform(
+    portraitScrollProgress,
+    [0.18, 0.42, 0.58, 0.82],
+    [1, 0, 0, 1]
+  );
+  const mobileScale = useTransform(
+    portraitScrollProgress,
+    [0.18, 0.42, 0.58, 0.82],
+    [1, 1.03, 1.03, 1]
+  );
+  const mobileFilter = useMotionTemplate`grayscale(${mobileGrayscale}) contrast(1.1)`;
+
+  const isTouchMode = supportsHover === false;
 
   return (
     <section
@@ -69,33 +123,60 @@ export function AboutSection() {
             style={shouldReduceMotion ? undefined : { y: portraitY }}
             className="group relative mx-auto max-w-sm lg:ml-auto lg:mr-0"
           >
-            {/* Viewfinder / Keyframe Corner Reticles */}
-            <span
-              aria-hidden="true"
-              className="accent-transition pointer-events-none absolute -top-2 -left-2 h-4 w-4 border-t border-l border-white/20 group-hover:border-[var(--accent-readable)]"
-            />
-            <span
-              aria-hidden="true"
-              className="accent-transition pointer-events-none absolute -top-2 -right-2 h-4 w-4 border-t border-r border-white/20 group-hover:border-[var(--accent-readable)]"
-            />
-            <span
-              aria-hidden="true"
-              className="accent-transition pointer-events-none absolute -bottom-2 -left-2 h-4 w-4 border-b border-l border-white/20 group-hover:border-[var(--accent-readable)]"
-            />
-            <span
-              aria-hidden="true"
-              className="accent-transition pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-white/20 group-hover:border-[var(--accent-readable)]"
-            />
+            <div ref={portraitRef} className="relative">
+              {/* Viewfinder / Keyframe Corner Reticles */}
+              <span
+                aria-hidden="true"
+                className={`accent-transition pointer-events-none absolute -top-2 -left-2 h-4 w-4 border-t border-l border-white/20 ${
+                  isTouchMode ? "" : "group-hover:border-[var(--accent-readable)]"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`accent-transition pointer-events-none absolute -top-2 -right-2 h-4 w-4 border-t border-r border-white/20 ${
+                  isTouchMode ? "" : "group-hover:border-[var(--accent-readable)]"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`accent-transition pointer-events-none absolute -bottom-2 -left-2 h-4 w-4 border-b border-l border-white/20 ${
+                  isTouchMode ? "" : "group-hover:border-[var(--accent-readable)]"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`accent-transition pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-white/20 ${
+                  isTouchMode ? "" : "group-hover:border-[var(--accent-readable)]"
+                }`}
+              />
 
-            <div className="surface-3d surface-3d-interactive overflow-hidden rounded-2xl">
-              {ABOUT_CONTENT.portraitUrl ? (
-                <img
-                  src={ABOUT_CONTENT.portraitUrl}
-                  alt="Tejas Rathi portrait"
-                  loading="lazy"
-                  className="aspect-[3/4] w-full object-cover grayscale contrast-110 transition-all duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
-                />
-              ) : (
+              <div className="surface-3d surface-3d-interactive overflow-hidden rounded-2xl">
+                {ABOUT_CONTENT.portraitUrl ? (
+                  isTouchMode ? (
+                    <motion.img
+                      src={ABOUT_CONTENT.portraitUrl}
+                      alt="Tejas Rathi portrait"
+                      loading="lazy"
+                      style={
+                        shouldReduceMotion
+                          ? undefined
+                          : { filter: mobileFilter, scale: mobileScale }
+                      }
+                      className={
+                        shouldReduceMotion
+                          ? "aspect-[3/4] w-full object-cover contrast-110"
+                          : "aspect-[3/4] w-full object-cover will-change-transform"
+                      }
+                    />
+                  ) : (
+                    <img
+                      src={ABOUT_CONTENT.portraitUrl}
+                      alt="Tejas Rathi portrait"
+                      loading="lazy"
+                      className="aspect-[3/4] w-full object-cover grayscale contrast-110 transition-all duration-500 motion-reduce:transition-none group-hover:scale-[1.02] motion-reduce:group-hover:scale-100 group-hover:grayscale-0"
+                    />
+                  )
+                ) : (
                 <div className="editorial-placeholder-grid flex aspect-[3/4] flex-col items-center justify-between bg-[#0A0A0D] p-6 text-center">
                   <div className="flex w-full items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#A19DAA]">
                     <span>Frame 001</span>
@@ -114,20 +195,28 @@ export function AboutSection() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="accent-transition h-1.5 w-1.5 rotate-45"
-                      style={{ backgroundColor: "var(--accent)" }}
-                    />
-                    <div className="h-[1px] w-12 bg-[#26252E]" />
-                    <span
-                      className="accent-transition h-1.5 w-1.5 rotate-45"
-                      style={{ backgroundColor: "var(--accent)" }}
-                    />
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="accent-transition h-1.5 w-1.5 rotate-45"
+                        style={{ backgroundColor: "var(--accent)" }}
+                      />
+                      <div className="h-[1px] w-12 bg-[#26252E]" />
+                      <span
+                        className="accent-transition h-1.5 w-1.5 rotate-45"
+                        style={{ backgroundColor: "var(--accent)" }}
+                      />
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
+
+            {ABOUT_CONTENT.portraitUrl && (
+              <p className="desktop-hover-only mt-3 items-center justify-center gap-1.5 text-center text-[11.5px] italic text-[#A19DAA]/85 select-none">
+                <CursorPointerIcon className="animate-cursor-float h-3 w-3 shrink-0" />
+                <span>Hover to see the magic ✨</span>
+              </p>
+            )}
           </motion.div>
         </div>
       </div>
