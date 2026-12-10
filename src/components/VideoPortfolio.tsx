@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -11,6 +12,14 @@ import {
 import { VideoCard } from "./VideoCard";
 import { VideoLightbox } from "./VideoLightbox";
 
+function pairIntoRows(projects: VideoProject[]): VideoProject[][] {
+  const rows: VideoProject[][] = [];
+  for (let i = 0; i < projects.length; i += 2) {
+    rows.push(projects.slice(i, i + 2));
+  }
+  return rows;
+}
+
 export function VideoPortfolio() {
   const [activeCategory, setActiveCategory] = useState<VideoCategory>("All");
   const [selectedProject, setSelectedProject] = useState<VideoProject | null>(null);
@@ -20,8 +29,14 @@ export function VideoPortfolio() {
     return VIDEO_PROJECTS.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
 
-  const verticalProjects = filtered.filter((p) => p.aspectRatio === "9:16");
-  const horizontalProjects = filtered.filter((p) => p.aspectRatio === "16:9");
+  const shortFormProjects = useMemo(
+    () => filtered.filter((p) => p.category === "Short-form"),
+    [filtered]
+  );
+  const longFormRows = useMemo(
+    () => pairIntoRows(filtered.filter((p) => p.category === "Long-form")),
+    [filtered]
+  );
 
   return (
     <div>
@@ -78,17 +93,17 @@ export function VideoPortfolio() {
         </div>
       </div>
 
-      {/* Mixed Editorial Gallery: 9:16 Vertical Grid + 16:9 Horizontal Feature Row */}
+      {/* Mixed Editorial Gallery: 9:16 Grid + Balanced Aspect-Ratio Long-form Rows */}
       <motion.div
         key={activeCategory}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-4 space-y-10 sm:mt-6 sm:space-y-12"
+        className="mt-4 space-y-4 sm:mt-6 sm:space-y-6"
       >
-        {verticalProjects.length > 0 && (
+        {shortFormProjects.length > 0 && (
           <div data-cta-avoid="true" className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {verticalProjects.map((project, idx) => (
+            {shortFormProjects.map((project, idx) => (
               <VideoCard
                 key={project.id}
                 project={project}
@@ -99,15 +114,30 @@ export function VideoPortfolio() {
           </div>
         )}
 
-        {horizontalProjects.length > 0 && (
-          <div data-cta-avoid="true" className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {horizontalProjects.map((project, idx) => (
-              <VideoCard
-                key={project.id}
-                project={project}
-                index={idx + verticalProjects.length}
-                onSelect={setSelectedProject}
-              />
+        {longFormRows.length > 0 && (
+          <div data-cta-avoid="true" className="space-y-4 sm:space-y-6">
+            {longFormRows.map((row, rowIdx) => (
+              <div
+                key={row.map((item) => item.id).join("-")}
+                className="flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-6"
+              >
+                {row.map((project, colIdx) => {
+                  const ratio = project.aspectRatio === "9:16" ? 9 / 16 : 16 / 9;
+                  return (
+                    <div
+                      key={project.id}
+                      className="w-full min-w-0 sm:w-auto sm:[flex:var(--card-ratio)_1_0%]"
+                      style={{ "--card-ratio": ratio } as CSSProperties}
+                    >
+                      <VideoCard
+                        project={project}
+                        index={shortFormProjects.length + rowIdx * 2 + colIdx}
+                        onSelect={setSelectedProject}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             ))}
           </div>
         )}

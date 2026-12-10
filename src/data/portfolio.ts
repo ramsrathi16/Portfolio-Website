@@ -8,7 +8,7 @@ export interface VideoProject {
   client?: string;
   category: Exclude<VideoCategory, "All">;
   aspectRatio: "9:16" | "16:9";
-  duration: string;
+  duration?: string;
   thumbnailUrl?: string;
   previewVideoUrl?: string;
   videoUrl?: string;
@@ -106,69 +106,91 @@ export const VIDEO_CATEGORIES: VideoCategory[] = [
  * 3. Remove `isPlaceholder: true` and optionally add `client: "Client Name"`
  */
 export const VIDEO_PROJECTS: VideoProject[] = [
+  // Short-form (8)
   {
     id: "short-form-01",
-    title: "High-Retention Hook Cut",
+    title: "Short-form Edit 01",
     category: "Short-form",
     aspectRatio: "9:16",
-    duration: "0:38",
-    isPlaceholder: true,
-  },
-  {
-    id: "talking-head-01",
-    title: "Creator Authority Reel",
-    category: "Short-form",
-    aspectRatio: "9:16",
-    duration: "0:54",
-    isPlaceholder: true,
-  },
-  {
-    id: "motion-gfx-01",
-    title: "Kinetic Typography Sequence",
-    category: "Short-form",
-    aspectRatio: "9:16",
-    duration: "0:29",
-    isPlaceholder: true,
+    videoUrl: "https://youtube.com/shorts/BwqIv3uJuXE",
   },
   {
     id: "short-form-02",
-    title: "Paced Story Format",
+    title: "Short-form Edit 02",
     category: "Short-form",
     aspectRatio: "9:16",
-    duration: "0:46",
-    isPlaceholder: true,
+    videoUrl: "https://youtube.com/shorts/qR8k_lr6kmY",
   },
   {
-    id: "long-form-yt-01",
-    title: "Deep-Dive YouTube Narrative",
-    category: "Long-form",
-    aspectRatio: "16:9",
-    duration: "14:20",
-    isPlaceholder: true,
+    id: "short-form-03",
+    title: "Short-form Edit 03",
+    category: "Short-form",
+    aspectRatio: "9:16",
+    videoUrl: "https://youtube.com/shorts/tTLv9AkSO4o",
   },
   {
-    id: "cinematic-01",
-    title: "Visual Rhythm & Sound Design",
-    category: "Long-form",
-    aspectRatio: "16:9",
-    duration: "02:15",
-    isPlaceholder: true,
+    id: "short-form-04",
+    title: "Short-form Edit 04",
+    category: "Short-form",
+    aspectRatio: "9:16",
+    videoUrl: "https://youtube.com/shorts/7wCIEd__xHg",
   },
   {
-    id: "commercial-01",
-    title: "Brand Launch Edit",
-    category: "Long-form",
-    aspectRatio: "16:9",
-    duration: "01:05",
-    isPlaceholder: true,
+    id: "short-form-05",
+    title: "Short-form Edit 05",
+    category: "Short-form",
+    aspectRatio: "9:16",
+    videoUrl: "https://youtube.com/shorts/W1dLQLkFHbc",
   },
   {
-    id: "talking-head-02",
-    title: "Podcast Micro-Story",
+    id: "short-form-06",
+    title: "Short-form Edit 06",
+    category: "Short-form",
+    aspectRatio: "9:16",
+    videoUrl: "https://youtube.com/shorts/7nLY8TGmz80",
+  },
+  {
+    id: "short-form-07",
+    title: "Short-form Edit 07",
+    category: "Short-form",
+    aspectRatio: "9:16",
+    videoUrl: "https://youtube.com/shorts/Q8IkXxO6Qys",
+  },
+  {
+    id: "short-form-08",
+    title: "Short-form Edit 08",
+    category: "Short-form",
+    aspectRatio: "9:16",
+    videoUrl: "https://youtube.com/shorts/FDOta0MT9PI",
+  },
+  // Long-form (4)
+  {
+    id: "long-form-01",
+    title: "Long-form Edit 01",
     category: "Long-form",
     aspectRatio: "16:9",
-    duration: "08:40",
-    isPlaceholder: true,
+    videoUrl: "https://youtu.be/-DwayByUUGU",
+  },
+  {
+    id: "long-form-02",
+    title: "Long-form Edit 02",
+    category: "Long-form",
+    aspectRatio: "16:9",
+    videoUrl: "https://youtu.be/4lY2oOxoZNM",
+  },
+  {
+    id: "long-form-03",
+    title: "Long-form Edit 03",
+    category: "Long-form",
+    aspectRatio: "16:9",
+    videoUrl: "https://youtu.be/qCZFpe-elAk",
+  },
+  {
+    id: "long-form-04",
+    title: "Long-form Edit 04",
+    category: "Long-form",
+    aspectRatio: "9:16",
+    videoUrl: "https://youtube.com/shorts/WiUSvFKaIos",
   },
 ];
 

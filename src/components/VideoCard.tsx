@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import type { VideoProject } from "@/data/portfolio";
+import { getYouTubeThumbnailCandidates } from "@/lib/youtube";
 
 interface VideoCardProps {
   project: VideoProject;
@@ -16,6 +17,30 @@ export function VideoCard({ project, index, onSelect }: VideoCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [thumbIndex, setThumbIndex] = useState(0);
+
+  const thumbnailCandidates = useMemo(() => {
+    const candidates: string[] = [];
+    if (project.thumbnailUrl) candidates.push(project.thumbnailUrl);
+    if (project.videoUrl) {
+      candidates.push(
+        ...getYouTubeThumbnailCandidates(project.videoUrl, project.aspectRatio)
+      );
+    }
+    return candidates;
+  }, [project.thumbnailUrl, project.videoUrl, project.aspectRatio]);
+
+  useEffect(() => {
+    setThumbIndex(0);
+  }, [project.id]);
+
+  const activeThumbnail = thumbnailCandidates[thumbIndex];
+
+  const handleThumbFallback = () => {
+    setThumbIndex((prev) =>
+      prev + 1 < thumbnailCandidates.length ? prev + 1 : prev
+    );
+  };
 
   const previewSrc = project.previewVideoUrl || (
     project.videoUrl && /\.(mp4|webm|mov)$/i.test(project.videoUrl)
@@ -84,21 +109,30 @@ export function VideoCard({ project, index, onSelect }: VideoCardProps) {
             maskComposite: "exclude",
           }}
         />
-        {project.thumbnailUrl ? (
+        {activeThumbnail ? (
           <img
-            src={project.thumbnailUrl}
-            alt={project.title}
+            src={activeThumbnail}
+            alt={`${project.category} video thumbnail`}
             loading="lazy"
+            onError={handleThumbFallback}
+            onLoad={(e) => {
+              // YouTube returns a 120x90 stub image when a higher resolution variant is absent.
+              if (e.currentTarget.naturalWidth <= 120) {
+                handleThumbFallback();
+              }
+            }}
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          /* Editorial Placeholder Frame — replaced automatically once thumbnailUrl is set */
+          /* Editorial Placeholder Frame — replaced automatically once thumbnail is resolved */
           <div className="editorial-placeholder-grid relative flex h-full w-full flex-col justify-between bg-[#0A0A0D] p-4 sm:p-5">
             <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.18em] text-[#A19DAA]">
               <span>{project.aspectRatio}</span>
-              <span className="rounded border border-[#26252E] bg-black/80 px-2 py-0.5 tabular-nums text-[#F0EDF9]">
-                {project.duration}
-              </span>
+              {project.duration && (
+                <span className="rounded border border-[#26252E] bg-black/80 px-2 py-0.5 tabular-nums text-[#F0EDF9]">
+                  {project.duration}
+                </span>
+              )}
             </div>
 
             {/* Subtle editorial frame crosshairs */}
@@ -123,7 +157,7 @@ export function VideoCard({ project, index, onSelect }: VideoCardProps) {
               </div>
               <div className="flex items-center justify-between text-[10px] text-[#A19DAA]">
                 <span>00:00</span>
-                <span className="tabular-nums">{project.duration}</span>
+                <span className="tabular-nums">{project.duration ?? "00:30"}</span>
               </div>
             </div>
           </div>
@@ -144,13 +178,6 @@ export function VideoCard({ project, index, onSelect }: VideoCardProps) {
           />
         )}
 
-        {/* Top-right duration badge on real thumbnails */}
-        {project.thumbnailUrl && (
-          <span className="absolute top-3 right-3 rounded-full bg-[#1C1B22]/80 px-2.5 py-1 text-[11px] font-medium tabular-nums text-[#F0EDF9] backdrop-blur-sm">
-            {project.duration}
-          </span>
-        )}
-
         {/* Centered Play Indicator */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div
@@ -159,24 +186,6 @@ export function VideoCard({ project, index, onSelect }: VideoCardProps) {
             <Play className="ml-0.5 h-4 w-4 fill-current" />
           </div>
         </div>
-      </div>
-
-      {/* Minimal Caption Below Card — sits directly on dark background without a nested card */}
-      <div className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
-        <div className="min-w-0">
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA]">
-            {project.category}
-          </span>
-          <h3 className="mt-0.5 truncate text-base font-semibold tracking-tight text-[#F5F5F5] transition-colors duration-300 group-hover:text-[var(--accent-readable)]">
-            {project.title}
-          </h3>
-          {project.client && (
-            <p className="mt-0.5 truncate text-xs text-[#A1A1AA]">{project.client}</p>
-          )}
-        </div>
-        <span className="shrink-0 text-xs tabular-nums text-[#A1A1AA]">
-          {project.aspectRatio}
-        </span>
       </div>
     </motion.button>
   );

@@ -434,6 +434,16 @@ body {
   }
 }
 
+.lightbox-frame--vertical {
+  width: min(100%, calc(76vh * 9 / 16), 420px);
+  width: min(100%, calc(76dvh * 9 / 16), 420px);
+}
+
+.lightbox-frame--horizontal {
+  width: min(100%, calc(76vh * 16 / 9), 896px);
+  width: min(100%, calc(76dvh * 16 / 9), 896px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
